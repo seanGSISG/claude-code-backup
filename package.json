@@ -1,10 +1,13 @@
 {
   "name": "@seangsisg/claude-code-backup",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Automatic backup and sync of all Claude Code settings to GitHub — including WSL stores from Windows, with cross-OS restore",
   "type": "module",
   "bin": {
     "claude-code-backup": "bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
   },
   "files": [
     "bin/",

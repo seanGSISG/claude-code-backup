@@ -362,7 +362,8 @@ async function cmdRunLocked() {
   const result = await commitAndPush(BACKUP_DIR, { allowPublic: process.argv.includes("--allow-public") });
   log(result.message);
   // A blocked push (public-remote guard or rebase conflict) committed locally but
-  // did NOT reach the remote — exit non-zero so scheduled runs surface it.
+  // did NOT reach the remote — exit non-zero so systemd/launchd surface it (the
+  // Windows task's conhost wrapper hides exit codes; see scheduler.mjs).
   if (result.blocked) process.exitCode = 1;
 
   // Write last-run info

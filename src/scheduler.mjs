@@ -176,14 +176,19 @@ function xmlEscape(s) {
 // logon trigger without a UserId means "any user" and requires admin to create.
 // Note: Task Scheduler has no stdout redirection, so the launchd backup.log
 // is not reproduced here — `run --quiet` suppresses output anyway.
+// node runs under `conhost --headless`: started directly, it opens an empty
+// console window, and closing that window kills the backup (0xC000013A).
+// conhost always exits 0, so the task's last result does not show a failed run;
+// `status` and `doctor` report stale backups and unpushed commits instead.
 function currentUser() {
   return process.env.USERDOMAIN && process.env.USERNAME
     ? `${process.env.USERDOMAIN}\\${process.env.USERNAME}`
     : process.env.USERNAME || "";
 }
 
-function taskXmlContent(nodePath, cliPath, intervalHours) {
+export function taskXmlContent(nodePath, cliPath, intervalHours) {
   const user = xmlEscape(currentUser());
+  const conhost = join(process.env.SystemRoot || "C:\\Windows", "System32", "conhost.exe");
   return `<?xml version="1.0" encoding="UTF-16"?>
 <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo>
@@ -217,8 +222,8 @@ function taskXmlContent(nodePath, cliPath, intervalHours) {
   </Settings>
   <Actions Context="Author">
     <Exec>
-      <Command>${xmlEscape(nodePath)}</Command>
-      <Arguments>"${xmlEscape(cliPath)}" run --quiet</Arguments>
+      <Command>${xmlEscape(conhost)}</Command>
+      <Arguments>--headless "${xmlEscape(nodePath)}" "${xmlEscape(cliPath)}" run --quiet</Arguments>
     </Exec>
   </Actions>
 </Task>

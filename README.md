@@ -210,7 +210,7 @@ touches enterprise-managed dirs, and renames any overwritten file to `*.bak` fir
 
 **macOS (launchd):** LaunchAgent with `RunAtLoad=true`. Same behavior.
 
-**Windows (Task Scheduler):** A task named `ClaudeCodeBackup`, registered via `schtasks`. Runs at logon (5 min delay) and repeats at your configured interval, with "start when available" so missed runs catch up — the same behavior as `Persistent`/`RunAtLoad`. It runs as the current user at the lowest privilege level, so `init` needs **no administrator elevation**. Inspect or remove it from the Task Scheduler GUI, or:
+**Windows (Task Scheduler):** A task named `ClaudeCodeBackup`, registered via `schtasks`. Runs at logon (5 min delay) and repeats at your configured interval, with "start when available" so missed runs catch up — the same behavior as `Persistent`/`RunAtLoad`. It runs as the current user at the lowest privilege level, so `init` needs **no administrator elevation**. The task runs under `conhost.exe --headless`, so no console window opens. Because of that wrapper, Task Scheduler always shows last result 0; use `claude-code-backup doctor` to check backup health. Inspect or remove it from the Task Scheduler GUI, or:
 
 ```powershell
 schtasks /Query  /TN ClaudeCodeBackup /V /FO LIST   # inspect

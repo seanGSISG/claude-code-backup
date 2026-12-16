@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] - 2026-12-16
+
+### Fixed
+- **Windows: scheduled backups no longer open an empty console window.** The
+  `ClaudeCodeBackup` task now runs node under `conhost.exe --headless`. Closing
+  the old window killed the backup (`0xC000013A`). Existing installs: run `init`
+  again and accept the scheduler update. Task Scheduler now always shows last
+  result 0; use `doctor` to check backup health.
+
 ## [0.5.0] - 2026-06-23
 
 P0 hardening + P1 safety: makes the shared multi-machine repo safe against
